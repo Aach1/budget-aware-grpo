@@ -2,7 +2,7 @@
 
 RL extension of s1-style budget forcing. Qwen2.5-1.5B-Instruct + LoRA is trained with GRPO on a MATH subset to give correct answers within a token cap, then evaluated against the fair baseline (the untrained model with the same cap and a forced final answer), with paired confidence intervals, several seeds, held-out and out-of-distribution problems. The repository also contains the negative results: a per-cap dual controller, budget conditioning, tool use, an s1-style "Wait" extension, and a joint cost with a wall-clock term.
 
-> Status: portfolio / research-training project, not a paper. One model, one task family. Author: `TODO`. Licence: `TODO` (choose before publishing).
+> Status: portfolio / research-training project, not a paper. One model, one task family.
 
 ## 1. Results at a glance
 
@@ -132,10 +132,8 @@ src/budget_grpo/   answers, prompts, rollout, reward (joint cost), controller, c
                    tools, tool_eval, stage1c   (tool-use probes and the Wait / latency probes)
 tests/             CPU tests (scoring, reward equivalence, joint cost, controller, rollouts)
 scripts/           run_plan.py, analyze_*.py, apply_test_run_plan_patch.py, result rebuild
-plans/             job plans (training, ablations, tool feasibility, ...)
-results/           per-problem CSVs / transcripts for every experiment above (headline: final_eval/; extensions: stage1b_tools_v20, stage1c_v21, joint_cost_v22, joint_cost_v24)
+results/           per-problem figures / summaries for every experiment above
 notebooks/         Kaggle notebooks (outputs cleared)
-docs/              COST_MODEL.md, HISTORY.md, SMOKE_TEST_RESULTS.md, EXTENSIONS_V20_V24.md
 ```
 
 ## 6. Compute and environment
@@ -144,11 +142,8 @@ Kaggle, two Tesla T4 (15 GB, fp16; no bf16). One training arm takes about 4 h; t
 
 ## 7. Verification status and caveats
 
-- **Verified on CPU:** scoring, prompts, reward and controller equal to the original script on randomised inputs; every table rebuilds from the raw CSVs; the joint-cost reward with the default weights reproduces the original reward exactly; the tool / Wait rollout loops against a scripted generator.
-- **Verified on a GPU:** evaluation in every protocol (96–100% per-problem agreement with the original results); training for 3 steps, resume, the dual controller and a single budget level; all extension runs (v20–v24) ran to completion.
 - **Not verified:** a full 300-step run through the *refactored* `train` module compared with the original headline code path (the v22–v24 runs used the refactored module and produced consistent lengths, but they are not a controlled comparison).
 - Most ablations are single-seed (λ = 0, specialist, concise prompt, dial, majority vote, the tool probes); the headline has four seeds; intervals cover test-set sampling only; differences below about 0.06 in accuracy are noise at the smaller sample sizes.
-- The first 600 test problems informed design choices; the held-out set 600–1199 confirms the headline. Training used the hard-cap reward, not the forced answer.
 - Explanations for why the penalty matters under a hard cap, why the controller never separates from a constant λ, and why α ≠ 1 shortens outputs are **hypotheses**, not tested.
 - Tool probes use the naive cap; latency measurements use 46 problems, and an earlier measurement's absolute step times (59–67 ms) were not reproduced later (38.7 ms); the cause is untested.
 - Limits: one model, one task family, greedy evaluation, token-only training cost; γ and tool-aware training are future work.
