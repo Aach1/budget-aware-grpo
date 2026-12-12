@@ -1,0 +1,5 @@
+model,cap,use_rate,gate,gate_passed,delta_acc,ci_lo,ci_hi,n_problems_with_code,delta_acc_where_code_ran,ci_lo_where_ran,ci_hi_where_ran
+base,240,0.0433,0.2,False,0.0133,0.0033,0.0267,13,0.3077,0.0769,0.5385
+base,600,0.1267,0.2,False,0.0233,0.0067,0.0433,38,0.1842,0.0789,0.3158
+trained,240,0.0933,0.2,False,0.0133,0.0033,0.0267,28,0.1429,0.0357,0.2857
+trained,600,0.1567,0.2,False,0.0067,-0.0067,0.02,47,0.0426,-0.0426,0.1277

@@ -1,0 +1,5 @@
+model,cap,acc_code_first,acc_natural_control,delta_acc,ci_lo,ci_hi,tokens_code_first,tokens_natural_control,acc_degenerate_control
+base,240,0.4367,0.0833,0.3533,0.2967,0.41,162.3167,233.1733,0.1567
+base,600,0.51,0.5033,0.0067,-0.06,0.0733,209.61,380.9533,0.17
+trained,240,0.4533,0.3933,0.06,-0.0067,0.1267,143.1233,203.0733,0.1767
+trained,600,0.53,0.6467,-0.1167,-0.1833,-0.0533,167.3667,252.7167,0.1933

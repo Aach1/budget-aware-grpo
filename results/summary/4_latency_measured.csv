@@ -1,0 +1,7 @@
+run,arm,reference,kind,problems,seconds_ratio,ci_lo,ci_hi,tokens_ratio,arm_seconds,reference_seconds
+v21,trained,base,greedy1,46,0.6821,0.5978,0.7795,0.6039,16.7654,24.5783
+v21,trained,base,sample8,46,0.6372,0.5591,0.7123,0.6622,26.2801,41.2455
+v22,beta0.1,headline,greedy1,46,1.1199,1.0162,1.256,1.0997,10.7721,9.6187
+v22,beta0.1,headline,sample8,46,1.026,0.9389,1.1041,1.0097,14.9512,14.573
+v22,beta0.25,headline,greedy1,46,0.9308,0.8704,0.9981,0.9347,8.9531,9.6187
+v22,beta0.25,headline,sample8,46,0.9378,0.8718,1.0207,0.9434,13.6659,14.573
